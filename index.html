@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suryakant Suraj | Portfolio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://www.w3schools.com/w3css/5/w3.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="icon" type="suraj.png" href="suraj.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", "Inter";
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      color: #fff;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      background: rgba(15, 32, 39, 0.95);
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      z-index: 100;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      font-size: 1.8rem;
+      color: #00e0ff;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 10px;
+    }
+
+    nav ul li a {
+      text-decoration: none;
+      color: #fff;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #00e0ff;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      padding: 100px 10%;
+      min-height: 100vh;
+      gap: 40px;
+    }
+
+    .hero-content {
+      flex: 1 1 450px;
+      animation: fadeInUp 1s ease;
+    }
+
+    .hero-content h2 { font-size: 3rem; margin-bottom: 15px; }
+    .hero-content h3 { color: #00e0ff; font-weight: 500; margin-bottom: 20px; }
+    .hero-content p { line-height: 1.7; max-width: 600px; font-size: 1rem; }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 28px;
+      background: linear-gradient(90deg, #00e0ff, #00b4db);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 50px;
+      transition: 0.4s;
+      box-shadow: 0 0 10px #00b4db;
+    }
+
+    .btn:hover {
+      box-shadow: 0 0 20px #00e0ff;
+      transform: translateY(-3px);
+    }
+
+    .hero img {
+      width: 320px;
+      border-radius: 50%;
+      border: 4px solid #00e0ff;
+      box-shadow: 0 0 30px #00b4db;
+      animation: float 4s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    section {
+      padding: 80px 10%;
+    }
+
+    section h2 {
+      text-align: center;
+      font-size: 2.5rem;
+      margin-bottom: 40px;
+      position: relative;
+    }
+
+    section h2::after {
+      content: "";
+      width: 60px;
+      height: 4px;
+      background: #00e0ff;
+      display: block;
+      margin: 10px auto;
+      border-radius: 5px;
+    }
+
+ 
+    #about p {
+      max-width: 800px;
+      margin: auto;
+      text-align: center;
+      line-height: 1.8;
+      font-size: 1.1rem;
+      color: #ddd;
+    }
+
+    #skills .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 25px;
+      text-align: center;
+    }
+
+    .skill-box {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 20px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.1);
+      transition: 0.4s;
+      font-weight: 500;
+    }
+
+    .skill-box img {
+      width: 50px;
+      height: 50px;
+      display: block;
+      margin: 0 auto 10px;
+    }
+
+    .skill-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px #00e0ff;
+    }
+
+    #education .edu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .edu-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 25px;
+      border-left: 4px solid #00e0ff;
+      transition: 0.4s;
+    }
+
+    .edu-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px #00e0ff;
+    }
+
+    .edu-card h3 { color: #00e0ff; margin-bottom: 10px; }
+    .edu-card p { color: #ccc; line-height: 1.5; }
+
+    #projects .project-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+
+    .project-card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+      transition: 0.4s;
+    }
+
+    .project-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px #00e0ff;
+    }
+
+    .project-card img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    #social {
+      text-align: center;
+      padding: 60px 10%;
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+    }
+
+    .social-links a {
+      color: #fff;
+      font-size: 2rem;
+      transition: 0.4s;
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      color: #00e0ff;
+      transform: scale(1.2);
+      text-shadow: 0 0 15px #00e0ff;
+    }
+
+    #contact {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 80px 10%;
+    }
+
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 30px;
+    }
+
+    form, .map {
+      flex: 1 1 45%;
+      border-radius: 10px;
+      box-shadow: 0 0 20px rgba(0,0,0,0.3);
+      min-height: 400px;
+      transition: 0.4s ease;
+    }
+
+    form:hover, .map:hover {
+      transform: scale(1.03);
+      box-shadow: 0 0 25px #00e0ff;
+    }
+
+    form {
+      background: rgba(0,0,0,0.4);
+      padding: 25px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    form h3 {
+      margin-bottom: 20px;
+      color: #00e0ff;
+      text-align: center;
+    }
+
+    form input, form textarea {
+      width: 100%;
+      margin-bottom: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 5px;
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+    }
+
+    form input::placeholder, form textarea::placeholder { color: #aaa; }
+
+    form button {
+      padding: 12px;
+      border: none;
+      background: linear-gradient(90deg, #00e0ff, #00b4db);
+      color: #fff;
+      font-size: 1rem;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    form button:hover { box-shadow: 0 0 20px #00e0ff; }
+
+    .map { overflow: hidden; background: none !important; }
+    .map iframe { width: 100%; height: 100%; border: none; border-radius: 10px; }
+
+    footer {
+      text-align: center;
+      padding: 15px 0;
+      background: rgba(0,0,0,0.6);
+      color: #aaa;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .hero { flex-direction: column; text-align: center; }
+      .contact-container { flex-direction: column; }
+      form, .map { width: 100%; min-height: 350px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Suryakant Suraj</h1>
+    <nav>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#social">Social</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="hero-content">
+      <h2 style="text-align: left;">Hi, I'm <span style="color:#00e0ff;">Suryakant Suraj</span></h2>
+      <h3>AI/ML Developer | Designer | Coder</h3>
+      <p>I’m an aspiring AI and Machine Learning Engineer passionate about building intelligent, data-driven solutions. I’m currently learning Python, data analysis, and machine learning algorithms, and exploring how AI can make technology smarter and more efficient. I also have a basic understanding of web development, which helps me integrate AI models into real-world applications.</p>
+      <a href="#contact" class="btn">Get in Touch</a>
+    </div>
+    <img src="suraj.png" alt="Profile Picture">
+  </section>
+
+  <section id="about">
+    <h2>About Me</h2>
+    <p>
+      A collection of my technical skills and tools that I’m learning and applying to build intelligent, data-driven, and real-world AI/ML projects.
+    </p>
+  </section>
+
+  <section id="skills">
+  <h2>Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5">
+      HTML5
+    </div>
+
+    <div class="skill-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3">
+      CSS3
+    </div>
+
+    <div class="skill-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript">
+      JavaScript
+    </div>
+
+    <div class="skill-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/nodejs/nodejs-original.svg" alt="Node.js">
+      Node.js
+    </div>
+
+    <div class="skill-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mongodb/mongodb-original.svg" alt="MongoDB">
+      MongoDB
+    </div>
+
+    <div class="skill-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL">
+      MySQL
+    </div>
+
+    <div class="skill-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python">
+      Python
+    </div>
+
+    <div class="skill-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/c/c-original.svg" alt="C">
+      C
+    </div>
+
+    <div class="skill-box">
+      <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++">
+      C++
+    </div>
+  </div>
+</section>
+
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu-grid">
+       <div class="edu-card"><h3>Secondary (10th)</h3><p>St. Xavier’s High School, Ranchi </p></div>
+       <div class="edu-card"><h3>Senior Secondary (12th)</h3><p>St. Joseph’s +2 School, Ranchi </p></div>
+      <div class="edu-card"><h3>BSC
+</h3><p>Ranchi University Ranchi, </p></div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Projects</h2>
+    <div class="project-grid">
+      <div class="project-card"><img src="https://via.placeholder.com/300x200"><h3>Portfolio Website</h3><p>Personal website built using HTML, CSS, and JS.</p></div>
+      <!-- <div class="project-card"><img src=""><h3>Weather App</h3><p>Live weather updates using OpenWeather API.</p></div> -->
+      <div class="project-card">
+      <a href="dictionary.html" target="_blank" style="text-decoration: none; color: inherit;">
+    <img src="https://via.placeholder.com/300x200" alt="Dictionary App">
+    <h3>Dictionary App</h3>
+    <p>Modern dictionary app using the Free Dictionary API with Tailwind CSS styling.</p>
+  </a>
+</div>
+
+    </div>
+  </section>
+
+  <section id="social">
+    <h2>Connect With Me On Social Media</h2>
+    <div class="social-links">
+      <a href="https://github.com/suryakantsuraj/suryakantsuraj" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://linkedin.com/" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <!-- <a href="https://twitter.com/" target="_blank"><i class="fab fa-twitter"></i></a> -->
+      <a href="https://www.instagram.com/surajgupta7808?igsh=MjRzbXZrdGplOGdm" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="mailto:suryakantsuraj789@gmail.com"><i class="fas fa-envelope"></i></a>
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Me</h2>
+    <div class="contact-container">
+      <form>
+        <h3>Send a Message</h3>
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea rows="5" placeholder="Your Message..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+      <div class="map">
+       <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1871161.2374022952!2d84.32655456323035!3d23.654069887549397!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x398b2386df480857%3A0x62c5b809eee29004!2sJharkhand!5e0!3m2!1sen!2sin!4v1762090858185!5m2!1sen!2sin" allowfullscreen="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 Designed & Developed By | Suryakant Suraj |
+  </footer>
+
+</body>
+</html>
